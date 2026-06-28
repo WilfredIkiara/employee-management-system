@@ -1,0 +1,117 @@
+# ============================================
+# Employee Management System - Git Ignore
+# ============================================
+
+# =========================
+# IDE Files
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# =========================
+# Backend - Java/Maven
+# =========================
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+logs/
+application.log
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# =========================
+# Frontend - Angular/Node
+# =========================
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Angular
+dist/
+out-tsc/
+tmp/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.angular/
+.idea/
+
+# =========================
+# Database
+# =========================
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Build Artifacts
+# =========================
+build/
+*.bat
+*.sh
+
+# =========================
+# Test Coverage
+# =========================
+coverage/
+*.lcov
+.nyc_output/
+
+# =========================
+# Misc
+# =========================
+*.pid
+*.seed
+*.pid.lock
+.cache
+.parcel-cache

@@ -1,0 +1,71 @@
+<div class="dashboard-container">
+  <div class="header-actions">
+    <h2>Dashboard</h2>
+    <button mat-raised-button color="primary" routerLink="/employees">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Employees
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card total-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">people</mat-icon>
+          <div class="stat-info">
+            <h3>Total Employees</h3>
+            <p class="stat-number">{{ totalEmployees }}</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card department-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">business</mat-icon>
+          <div class="stat-info">
+            <h3>Departments</h3>
+            <p class="stat-number">{{ getTopDepartments().length }}</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="department-stats-card">
+    <mat-card-header>
+      <mat-card-title>Employees per Department</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div
+        class="department-list"
+        *ngIf="getTopDepartments().length > 0; else noData"
+      >
+        <div class="department-item" *ngFor="let dept of getTopDepartments()">
+          <div class="dept-info">
+            <mat-icon>business</mat-icon>
+            <span class="dept-name">{{ dept.name }}</span>
+          </div>
+          <div class="dept-count">
+            <mat-icon>people</mat-icon>
+            <span class="count-number">{{ dept.count }}</span>
+          </div>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              [style.width.%]="(dept.count / totalEmployees) * 100"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noData>
+        <div class="no-data">
+          <mat-icon>info</mat-icon>
+          <p>No department data available</p>
+        </div>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,93 @@
+<div class="employee-details-container" *ngIf="employee">
+  <mat-card class="details-card">
+    <mat-card-header>
+      <mat-card-title>Employee Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="details-content">
+        <div class="detail-item">
+          <mat-icon class="detail-icon">badge</mat-icon>
+          <div class="detail-info">
+            <label>Employee ID</label>
+            <p>{{ employee.id }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon class="detail-icon">person</mat-icon>
+          <div class="detail-info">
+            <label>Full Name</label>
+            <p>{{ employee.name }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon class="detail-icon">email</mat-icon>
+          <div class="detail-info">
+            <label>Email Address</label>
+            <p>{{ employee.email }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon class="detail-icon">phone</mat-icon>
+          <div class="detail-info">
+            <label>Phone Number</label>
+            <p>{{ employee.phoneNumber }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon class="detail-icon">business</mat-icon>
+          <div class="detail-info">
+            <label>Department</label>
+            <p>{{ employee.department }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon class="detail-icon">schedule</mat-icon>
+          <div class="detail-info">
+            <label>Date Created</label>
+            <p>{{ formatDate(employee.createdAt) }}</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <mat-icon class="detail-icon">update</mat-icon>
+          <div class="detail-info">
+            <label>Last Updated</label>
+            <p>{{ formatDate(employee.updatedAt) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button
+          mat-raised-button
+          color="accent"
+          [routerLink]="['/employees/edit', employee.id]"
+        >
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+        <button
+          mat-raised-button
+          color="warn"
+          (click)="deleteEmployee(employee.id)"
+        >
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+        <button mat-raised-button [routerLink]="['/employees']">
+          <mat-icon>arrow_back</mat-icon>
+          Back to List
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="loading-spinner" *ngIf="!employee">
+  <mat-spinner></mat-spinner>
+</div>

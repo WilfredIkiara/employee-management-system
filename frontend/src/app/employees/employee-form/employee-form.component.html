@@ -1,0 +1,72 @@
+<div class="employee-form-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>
+        {{ isEditMode ? "Edit Employee" : "Add New Employee" }}
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input
+            matInput
+            [(ngModel)]="employeeForm.name"
+            name="name"
+            required
+          />
+          <mat-error>Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="employeeForm.email"
+            name="email"
+            required
+            email
+          />
+          <mat-error>Please enter a valid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone Number</mat-label>
+          <input
+            matInput
+            [(ngModel)]="employeeForm.phoneNumber"
+            name="phoneNumber"
+            required
+          />
+          <mat-error>Phone number is required (10-15 digits)</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Department</mat-label>
+          <mat-select
+            [(ngModel)]="employeeForm.department"
+            name="department"
+            required
+          >
+            <mat-option *ngFor="let dept of departments" [value]="dept">
+              {{ dept }}
+            </mat-option>
+          </mat-select>
+          <mat-error>Please select a department</mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit">
+            <mat-icon>{{ isEditMode ? "update" : "add" }}</mat-icon>
+            {{ isEditMode ? "Update" : "Create" }} Employee
+          </button>
+          <button mat-raised-button type="button" (click)="onCancel()">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

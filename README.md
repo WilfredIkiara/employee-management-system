@@ -96,7 +96,7 @@ Before running this application, make sure you have the following installed:
 ## Database Setup
 
 1. Install MySQL if not already installed
-2. Create a database named `employee_management_db`:
+2. Create a database named `employee_db`:
    ```sql
    CREATE DATABASE employee_management_db;
    ```

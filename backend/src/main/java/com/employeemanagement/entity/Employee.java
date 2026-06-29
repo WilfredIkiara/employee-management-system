@@ -47,8 +47,8 @@ public class Employee {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // public Employee() {
-    // }
+    public Employee() {
+    }
 
     public Employee(Long id, String name, String email, String phoneNumber, String department, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;

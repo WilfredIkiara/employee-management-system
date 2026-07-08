@@ -91,14 +91,14 @@ Java 17 or higher
 Maven 3.6+
 MySQL 8.0 or higher
 Node.js 18+ and npm
-Angular CLI (optional, can use npx)
+Angular CLI
 
 ## Database Setup
 
 Install MySQL if not already installed
 Create a database named employee_db:
 
-   CREATE DATABASE employee_management_db;
+   CREATE DATABASE employee_db;
 
 Update database credentials in backend/src/main/resources/application.properties:
    spring.datasource.username=your_username
